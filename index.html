@@ -89,8 +89,8 @@ h1{font-size:42px;line-height:1.05;margin:10px 0 12px}
 .rm{min-height:44px;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--accent);font:800 14px 'Nunito',sans-serif;padding:0 12px;cursor:pointer}
 .tot{display:flex;justify-content:space-between;font:600 28px 'Fredoka',sans-serif;margin:16px 0}
 .ctl{color:inherit;text-decoration:underline}
-.fan a{display:block;width:31%;margin:0 -2%}
-.fan a:nth-child(1){transform:rotate(-6deg)}.fan a:nth-child(2){transform:scale(1.1);z-index:1}.fan a:nth-child(3){transform:rotate(6deg)}
+.fan a{display:block;width:36%;margin:0 -5%}
+.fan a:nth-child(1){transform:rotate(-6deg);z-index:1}.fan a:nth-child(2){z-index:0}.fan a:nth-child(3){transform:rotate(6deg);z-index:1}
 .fan a img{width:100%;margin:0;transform:none!important}
 .pills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pill{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:var(--sun);color:var(--on-sun);font-weight:800;font-size:16px;text-decoration:none;text-align:center;padding:0 8px}
@@ -157,7 +157,7 @@ function drawCat(){
  ch.scrollLeft=sx;
  const list=D.filter(b=>!selC.size||b.cat.some(c=>selC.has(c))),f5=list.find(b=>b.age[0]>=5);
  $("#grid").innerHTML=list.map(b=>{const im=[b.img,...b.ins],on=sel.has(b.k);
-  return `<div class="book${on?" on":""}"${b===f5?' id="age5"':""}><div class="car"><div class="cs">${im.map((s,i)=>`<a href="#libro-${b.k}"><img loading="lazy" src="${s}" alt="${i?"Páginas interiores de ":"Portada de "}${b.t}"></a>`).join("")}</div>${im.length>1?`<div class="dots">${im.map((s,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div><a class="open" href="#libro-${b.k}"><h3>${b.t}</h3><div class="rr"><span>Precio de Referencia</span><s>${clp(b.ref)}</s></div><div class="pp"><span class="ag">${b.ageTxt}</span><span class="pr">${clp(b.price)}</span></div></a><button class="add" data-k="${b.k}" aria-pressed="${on}">${on?"Agregado":"Agregar"}</button></div>`}).join("");
+  return `<div class="book${on?" on":""}"${b===f5?' id="age5"':""}><div class="car"><div class="cs">${im.map((s,i)=>`<a href="#libro-${b.k}"><img loading="lazy" src="${s}" alt="${i?"Páginas interiores de ":"Portada de "}${b.t}"></a>`).join("")}</div>${im.length>1?`<div class="dots">${im.map((s,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div><a class="open" href="#libro-${b.k}"><h3>${b.t}</h3><div class="rr"><span>Precio de Ref.</span><s>${clp(b.ref)}</s></div><div class="pp"><span class="ag">${b.ageTxt}</span><span class="pr">${clp(b.price)}</span></div></a><button class="add" data-k="${b.k}" aria-pressed="${on}">${on?"Agregado":"Agregar"}</button></div>`}).join("");
  syncSl();
 }
 function drawBook(b){
@@ -168,7 +168,7 @@ function drawBook(b){
 ${im.length>1?`<div class="ths">${im.map((s,i)=>`<button class="th" data-p="${i}" aria-pressed="${i===pic}" aria-label="${i?"Ver interior "+i:"Ver portada"}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
 <h2>${b.t}</h2>${b.ft?`<p class="ft">${b.ft}</p>`:""}
 <div><span class="tag age">${b.ageTxt}</span>${b.cat.map(c=>`<span class="tag">${c}</span>`).join("")}</div>
-<div class="refd">Precio de Referencia: <s>${clp(b.ref)}</s></div>
+<div class="refd">Precio de Ref.: <s>${clp(b.ref)}</s></div>
 <div class="price" style="margin-top:2px">${clp(b.price)}</div>
 <p>${b.desc}</p>
 ${b.ben.length?`<h3>Beneficios</h3>${b.ben.length>1?`<ul>${b.ben.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p>${b.ben[0]}</p>`}`:""}
