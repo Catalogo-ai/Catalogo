@@ -181,6 +181,7 @@ function drawBook(b){
  const cr=[["Autoría",b.au],["Ilustración",b.il],["Editorial",b.ed]].filter(x=>x[1]).map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join("");
  $("#v-book").innerHTML=`<a class="back" href="#catalogo">Volver al catálogo</a>
 <div class="car big"><div class="cs">${im.map((s,i)=>`<img src="${s}" alt="${i?"Páginas interiores de ":"Portada de "}${b.t}">`).join("")}</div>${im.length>1?`<button class="nv pv" data-n="-1" aria-label="Foto anterior">‹</button><button class="nv nx" data-n="1" aria-label="Foto siguiente">›</button><div class="dots">${im.map((s,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}</div>
+${im.length>1?`<div class="ths">${im.map((s,i)=>`<button class="th" data-t="${i}" aria-pressed="${i===0}" aria-label="${i?"Ver interior "+i:"Ver portada"}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
 <h2>${b.t}</h2>${b.ft?`<p class="ft">${b.ft}</p>`:""}
 <div><span class="tag age">${b.ageTxt}</span>${b.cat.map(c=>`<span class="tag">${c}</span>`).join("")}</div>
 <div class="refd">Precio de Ref.: <s>${clp(b.ref)}</s></div>
@@ -220,14 +221,15 @@ function route(){
  else scrollTo(0,view==="c"&&(prev==="b"||prev==="k")?catY:0);
 }
 document.body.addEventListener("click",e=>{
- const t=e.target.closest("[data-k],[data-q],[data-c],[data-n],[data-rm]");if(!t)return;const d=t.dataset;
+ const t=e.target.closest("[data-k],[data-q],[data-c],[data-n],[data-t],[data-rm]");if(!t)return;const d=t.dataset;
  if(d.k){sel.set(d.k,1);paint();bar();const f=document.querySelector('[data-ck="'+d.k+'"] [data-q]');f&&f.focus()}
  else if(d.q){const q=(sel.get(d.q)||0)+ +d.d;q>0?sel.set(d.q,q):sel.delete(d.q);paint();bar();if(view==="k")drawCart();const f=document.querySelector('[data-q="'+d.q+'"][data-d="'+d.d+'"]')||document.querySelector('[data-ck="'+d.q+'"] button');f&&f.focus()}
  else if(d.c){d.c==="Todos"?selC.clear():(selC.has(d.c)?selC.delete(d.c):selC.add(d.c));drawCat()}
+ else if(d.t){const cs=document.querySelector("#v-book .cs");cs.scrollTo({left:+d.t*cs.clientWidth,behavior:"smooth"})}
  else if(d.n){const cs=t.parentNode.querySelector(".cs");cs.scrollBy({left:+d.n*cs.clientWidth,behavior:"smooth"})}
  else if(d.rm){sel.delete(d.rm);drawCart();bar()}
 });
-document.body.addEventListener("scroll",e=>{const s=e.target;if(!s.classList||!s.classList.contains("cs"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentNode.querySelectorAll(".dots i").forEach((x,j)=>x.classList.toggle("on",j===i))},true);
+document.body.addEventListener("scroll",e=>{const s=e.target;if(!s.classList||!s.classList.contains("cs"))return;const i=Math.round(s.scrollLeft/s.clientWidth);s.parentNode.querySelectorAll(".dots i").forEach((x,j)=>x.classList.toggle("on",j===i));if(s.closest("#v-book"))document.querySelectorAll("#v-book .th").forEach((x,j)=>x.setAttribute("aria-pressed",j===i))},true);
 $("#cb").onclick=()=>{location.hash="carrito"};
 addEventListener("hashchange",route);route();
 </script>
